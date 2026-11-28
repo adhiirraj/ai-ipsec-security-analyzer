@@ -6,29 +6,38 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+.env
+.env.*
+!.env.example
 
-# Runtime output and local captures.  Keep directory placeholders tracked.
+# Secrets, private keys, certificates and local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets.*
+credentials.*
+
+# Runtime output, databases, captures and generated data
 reports/
+testbed/runtime/
+testbed/pcaps/
 data/raw_pcaps/*
 !data/raw_pcaps/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
 data/models/*
 !data/models/.gitkeep
-
-# Local configuration and editor files
-.env
-.vscode/
-.idea/
-
-# Firecrawl local parsing output
-.firecrawl/
-
-./testbed/pcaps/*
-./data/raw_pcaps/*
-./data/processed/*
-./data/pcap_generation_progress.json
-testbed/runtime/
-
+data/pcap_generation_progress.json
 *.pcap
 *.pcapng
+*.db
+*.sqlite
+*.sqlite3
+
+# Local configuration and editor files
+.vscode/
+.idea/
+.firecrawl/
